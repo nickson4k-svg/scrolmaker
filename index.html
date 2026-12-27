@@ -56,13 +56,13 @@
         <a href="#features" class="hover:text-white transition-colors">Features</a>
         <a href="#workflow" class="hover:text-white transition-colors">Workflow</a>
         <a href="#tiktok" class="hover:text-white transition-colors">TikTok Integration</a>
-        <a href="#download" class="hover:text-white transition-colors">Download</a>
+        <a href="#beta" class="hover:text-white transition-colors">Early Access</a>
         <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <a href="#download" class="btn-press px-3.5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-xs font-semibold">
-          Download for Windows
+        <a href="#beta" class="btn-press px-3.5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-xs font-semibold">
+          Request Early Access
         </a>
       </div>
     </div>
@@ -89,8 +89,8 @@
           </p>
 
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <a href="#download" class="btn-press px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-sm font-semibold">
-              Download for Windows (64-bit)
+            <a href="#beta" class="btn-press px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-sm font-semibold">
+              Join Windows Private Beta
             </a>
             <a href="#workflow" class="btn-press px-5 py-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-zinc-200 text-sm font-medium">
               See how it works
@@ -133,69 +133,75 @@
               <div class="grid sm:grid-cols-3 gap-3.5">
                 <!-- Folder Tile 1 -->
                 <div class="rounded-xl bg-[#111113] border border-emerald-500/30 overflow-hidden">
-                  <div class="h-32 bg-gradient-to-br from-zinc-800 via-zinc-900 to-zinc-950 p-2.5 flex flex-col justify-between">
-                    <div class="flex justify-between items-center">
-                      <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-500/20 border border-emerald-400/30 text-emerald-300">Today</span>
-                      <span class="px-1.5 py-0.5 rounded text-[10px] bg-black/60 border border-white/10 text-zinc-200 tabular-nums">8 parts</span>
+                  <div class="relative h-36 bg-zinc-950 overflow-hidden">
+                    <img src="assets/clip-podcast.jpg" alt="Tech podcast studio clip" class="w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/30"></div>
+                    <div class="absolute top-2.5 inset-x-2.5 flex justify-between items-center">
+                      <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-500/25 backdrop-blur-sm border border-emerald-400/30 text-emerald-300">Today</span>
+                      <span class="px-1.5 py-0.5 rounded text-[10px] bg-black/65 backdrop-blur-sm border border-white/15 text-zinc-100 tabular-nums">📁 8 parts</span>
                     </div>
-                    <div class="space-y-1.5">
+                    <div class="absolute bottom-2 inset-x-2.5 space-y-1.5">
                       <div class="flex justify-between text-[11px] tabular-nums">
-                        <span class="text-zinc-200 font-medium">8/8 ready</span>
+                        <span class="text-zinc-100 font-medium">8/8 ready</span>
                         <span class="text-emerald-400">100%</span>
                       </div>
-                      <div class="h-1 bg-white/10 rounded-full overflow-hidden">
+                      <div class="h-1 bg-white/15 rounded-full overflow-hidden">
                         <div class="h-full w-full bg-white"></div>
                       </div>
                     </div>
                   </div>
                   <div class="p-3">
-                    <div class="text-xs font-medium text-white truncate">Episode 42 — Highlights</div>
+                    <div class="text-xs font-medium text-white truncate">Creator Podcast #42 — Highlights</div>
                     <div class="text-[11px] text-zinc-500 mt-1">Review &amp; publish →</div>
                   </div>
                 </div>
 
                 <!-- Folder Tile 2 -->
                 <div class="rounded-xl bg-[#111113] border border-white/[0.08] overflow-hidden">
-                  <div class="h-32 bg-gradient-to-br from-zinc-800/80 via-zinc-900 to-zinc-950 p-2.5 flex flex-col justify-between">
-                    <div class="flex justify-between items-center">
-                      <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-500/20 border border-emerald-400/30 text-emerald-300">Today</span>
-                      <span class="px-1.5 py-0.5 rounded text-[10px] bg-black/60 border border-white/10 text-zinc-200 tabular-nums">4 parts</span>
+                  <div class="relative h-36 bg-zinc-950 overflow-hidden">
+                    <img src="assets/clip-creator.jpg" alt="Studio editing desk workflow" class="w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/30"></div>
+                    <div class="absolute top-2.5 inset-x-2.5 flex justify-between items-center">
+                      <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-500/25 backdrop-blur-sm border border-emerald-400/30 text-emerald-300">Today</span>
+                      <span class="px-1.5 py-0.5 rounded text-[10px] bg-black/65 backdrop-blur-sm border border-white/15 text-zinc-100 tabular-nums">📁 4 parts</span>
                     </div>
-                    <div class="space-y-1.5">
+                    <div class="absolute bottom-2 inset-x-2.5 space-y-1.5">
                       <div class="flex justify-between text-[11px] tabular-nums">
-                        <span class="text-zinc-200 font-medium">3/4 ready</span>
-                        <span class="text-zinc-400">Rendering</span>
+                        <span class="text-zinc-100 font-medium">3/4 ready</span>
+                        <span class="text-zinc-300">Rendering</span>
                       </div>
-                      <div class="h-1 bg-white/10 rounded-full overflow-hidden">
+                      <div class="h-1 bg-white/15 rounded-full overflow-hidden">
                         <div class="h-full w-3/4 bg-white"></div>
                       </div>
                     </div>
                   </div>
                   <div class="p-3">
-                    <div class="text-xs font-medium text-white truncate">Podcast Clip — Deep Dive</div>
+                    <div class="text-xs font-medium text-white truncate">Editing Breakdown — Studio Tour</div>
                     <div class="text-[11px] text-zinc-500 mt-1">Open folder →</div>
                   </div>
                 </div>
 
                 <!-- Folder Tile 3 -->
                 <div class="rounded-xl bg-[#111113] border border-amber-500/20 overflow-hidden">
-                  <div class="h-32 bg-gradient-to-br from-zinc-900 via-zinc-950 to-black p-2.5 flex flex-col justify-between">
-                    <div class="flex justify-between items-center">
-                      <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-500/20 border border-amber-400/30 text-amber-300">Yesterday</span>
-                      <span class="px-1.5 py-0.5 rounded text-[10px] bg-black/60 border border-white/10 text-zinc-200 tabular-nums">6 parts</span>
+                  <div class="relative h-36 bg-zinc-950 overflow-hidden">
+                    <img src="assets/clip-gameplay.jpg" alt="Stylized 3D parkour background" class="w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/30"></div>
+                    <div class="absolute top-2.5 inset-x-2.5 flex justify-between items-center">
+                      <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-500/25 backdrop-blur-sm border border-amber-400/30 text-amber-300">Yesterday</span>
+                      <span class="px-1.5 py-0.5 rounded text-[10px] bg-black/65 backdrop-blur-sm border border-white/15 text-zinc-100 tabular-nums">📁 6 parts</span>
                     </div>
-                    <div class="space-y-1.5">
+                    <div class="absolute bottom-2 inset-x-2.5 space-y-1.5">
                       <div class="flex justify-between text-[11px] tabular-nums">
-                        <span class="text-zinc-300 font-medium">6/6 ready</span>
-                        <span class="text-zinc-500">Approved</span>
+                        <span class="text-zinc-200 font-medium">6/6 ready</span>
+                        <span class="text-zinc-400">Approved</span>
                       </div>
-                      <div class="h-1 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full w-full bg-zinc-400"></div>
+                      <div class="h-1 bg-white/15 rounded-full overflow-hidden">
+                        <div class="h-full w-full bg-zinc-300"></div>
                       </div>
                     </div>
                   </div>
                   <div class="p-3">
-                    <div class="text-xs font-medium text-zinc-200 truncate">Studio Recap — Part Series</div>
+                    <div class="text-xs font-medium text-zinc-200 truncate">Daily Shorts Series — Episode 19</div>
                     <div class="text-[11px] text-zinc-500 mt-1">Open folder →</div>
                   </div>
                 </div>
@@ -214,17 +220,19 @@
 
             <!-- Right: 9:16 Vertical Preview -->
             <div class="lg:col-span-4 flex flex-col items-center justify-center rounded-xl bg-[#111113] border border-white/[0.08] p-4">
-              <div class="w-[170px] h-[302px] rounded-xl bg-zinc-950 border border-white/[0.12] overflow-hidden relative flex flex-col">
-                <div class="h-1/2 bg-gradient-to-b from-zinc-800 to-zinc-900 flex items-center justify-center text-[10px] text-zinc-400">
-                  Main 16:9 Clip
+              <div class="w-[178px] h-[316px] rounded-xl bg-zinc-950 border border-white/[0.15] overflow-hidden relative flex flex-col shadow-xl">
+                <div class="h-1/2 relative overflow-hidden">
+                  <img src="assets/clip-podcast.jpg" alt="Main 16:9 speaker clip" class="w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/35"></div>
                 </div>
-                <div class="h-1/2 bg-gradient-to-b from-zinc-950 to-black border-t border-white/[0.08] flex items-center justify-center text-[10px] text-zinc-500">
-                  Background Gameplay
+                <div class="h-1/2 relative overflow-hidden border-t border-white/15">
+                  <img src="assets/clip-gameplay.jpg" alt="Lower split-screen visual" class="w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/35"></div>
                 </div>
-                <div class="absolute top-3 inset-x-0 text-center font-bold text-[11px] tracking-wide text-amber-300 drop-shadow">
+                <div class="absolute top-3 inset-x-0 text-center font-black text-[12px] tracking-wider text-amber-300" style="text-shadow: 0 2px 6px rgba(0,0,0,0.95);">
                   PART 1
                 </div>
-                <div class="absolute top-1/2 -translate-y-1/2 inset-x-2 text-center font-black text-xs tracking-tight text-white drop-shadow">
+                <div class="absolute top-1/2 -translate-y-1/2 inset-x-2 text-center font-black text-[13px] tracking-tight text-white" style="text-shadow: 0 2px 8px rgba(0,0,0,0.95);">
                   DYNAMIC <span class="text-yellow-300">CAPTIONS</span>
                 </div>
               </div>
@@ -333,30 +341,38 @@
       </div>
     </section>
 
-    <!-- Download Section -->
-    <section id="download" class="py-20 border-t border-white/[0.07]">
+    <!-- Private Beta / Early Access Section -->
+    <section id="beta" class="py-20 border-t border-white/[0.07]">
       <div class="max-w-6xl mx-auto px-5">
-        <div class="rounded-2xl bg-[#111113] border border-white/[0.08] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <div class="space-y-3 max-w-xl">
-            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Desktop Release</p>
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Download ScrolMaker for Windows</h2>
-            <p class="text-sm text-zinc-400">Single portable native executable built with Rust. Requires Windows 10/11 (64-bit) and FFmpeg installed in system PATH. NVIDIA GPU recommended for NVENC acceleration.</p>
+        <div class="rounded-2xl bg-[#111113] border border-white/[0.08] p-8 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-3">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>Windows Private Beta · v1.4</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Request Early Access for Windows</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed">ScrolMaker is currently in Private Beta for Windows 10/11 (64-bit) creators. Join the waitlist to receive the portable Rust desktop build and setup guide when new creator seats open.</p>
             <div class="flex flex-wrap gap-4 pt-1 text-xs text-zinc-500 tabular-nums">
-              <span>Version 1.4.0</span>
-              <span>·</span>
               <span>Windows 10 / 11 (x64)</span>
+              <span>·</span>
+              <span>NVIDIA NVENC + CPU Fallback</span>
               <span>·</span>
               <span>Local JSON Storage</span>
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
-            <a href="https://github.com/nickson4k-svg/scrolmaker" target="_blank" rel="noopener noreferrer" class="btn-press text-center px-5 py-3 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-sm font-semibold">
-              Get Windows Build
-            </a>
-            <a href="terms.html" class="btn-press text-center px-5 py-3 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-zinc-200 text-sm font-medium">
-              Terms &amp; License
-            </a>
+          <div class="md:col-span-5">
+            <form id="beta-form" onsubmit="event.preventDefault(); document.getElementById('beta-form').classList.add('hidden'); document.getElementById('beta-done').classList.remove('hidden');" class="space-y-3">
+              <input type="email" required placeholder="creator@studio.com" class="w-full px-3.5 py-2.5 rounded-lg bg-[#09090b] border border-white/[0.1] text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/30" />
+              <button type="submit" class="btn-press w-full px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-sm font-semibold">
+                Request Beta Access
+              </button>
+              <p class="text-[11px] text-zinc-500 text-center">No spam. Only beta release invites.</p>
+            </form>
+            <div id="beta-done" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-4 text-xs text-emerald-300 text-center space-y-1">
+              <div class="font-semibold text-sm">You're on the Early Access list</div>
+              <p class="text-emerald-200/80">We'll send your Windows Private Beta build invite as soon as the next batch opens.</p>
+            </div>
           </div>
         </div>
       </div>
