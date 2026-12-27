@@ -1,26 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service — ScrolMaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #09090b; color: #e4e4e7; max-width: 760px; margin: 48px auto; padding: 0 20px; line-height: 1.6; }
-    h1, h2 { color: #fff; }
-    a { color: #818cf8; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #09090b; color: #f4f4f5; }
   </style>
 </head>
-<body>
-  <h1>Terms of Service — ScrolMaker</h1>
-  <p>Last updated: December 2026</p>
-  <h2>1. Acceptance of Terms</h2>
-  <p>By using ScrolMaker, you agree to these Terms of Service and to comply with all applicable platform rules, including the TikTok Terms of Service and Community Guidelines.</p>
-  <h2>2. Authorized Use</h2>
-  <p>ScrolMaker is a desktop tool for editing and publishing video content to accounts owned and explicitly authorized by the user via official OAuth 2.0 authentication.</p>
-  <h2>3. User Content</h2>
-  <p>You retain full ownership and responsibility for all videos, audio, captions, and metadata you process and publish using ScrolMaker.</p>
-  <h2>4. Disclaimer</h2>
-  <p>ScrolMaker is provided "as is" without warranties of any kind. You may disconnect your authorized accounts at any time.</p>
-  <p><a href="./index.html">Back to Home</a></p>
+<body class="antialiased min-h-screen flex flex-col">
+  <header class="border-b border-white/[0.07] bg-[#09090b]/85 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="./" class="flex items-center gap-2.5 text-white font-semibold text-[15px]">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span>ScrolMaker</span>
+      </a>
+      <a href="./" class="text-xs text-zinc-400 hover:text-white transition-colors">← Back to Home</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-5 py-16 flex-1 space-y-8">
+    <div class="space-y-2 border-b border-white/[0.07] pb-6">
+      <h1 class="text-3xl font-semibold tracking-tight text-white">Terms of Service</h1>
+      <p class="text-xs text-zinc-500">Last updated: December 27, 2026</p>
+    </div>
+
+    <div class="space-y-6 text-sm text-zinc-300 leading-relaxed">
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold text-white">1. Overview</h2>
+        <p>ScrolMaker is a local desktop video editing and publishing utility for Windows. By downloading or using ScrolMaker, you agree to these Terms of Service.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold text-white">2. User Responsibilities &amp; Content Rights</h2>
+        <p>You retain full ownership and responsibility for all video, audio, subtitle, and image assets processed with ScrolMaker. You confirm that you have the necessary rights and permissions to edit and publish any content you upload to third-party platforms, including TikTok.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold text-white">3. TikTok Integration</h2>
+        <p>ScrolMaker integrates with the official TikTok Login Kit and Content Posting API. All uploads and publications are initiated and controlled by the authenticated user in compliance with TikTok's Terms of Service and Community Guidelines. ScrolMaker does not post content without user authorization.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold text-white">4. Disclaimer of Warranties</h2>
+        <p>ScrolMaker is provided "as is" without warranties of any kind. We are not liable for third-party API changes, account restrictions, or data loss resulting from local hardware or configuration issues.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold text-white">5. Contact</h2>
+        <p>For questions regarding these Terms, please open an issue on our official repository at <a href="https://github.com/nickson4k-svg/scrolmaker" class="text-emerald-400 hover:underline">github.com/nickson4k-svg/scrolmaker</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-white/[0.07] py-8">
+    <div class="max-w-4xl mx-auto px-5 flex justify-between text-xs text-zinc-500">
+      <span>© 2026 ScrolMaker</span>
+      <div class="flex gap-5">
+        <a href="terms.html" class="text-zinc-300">Terms</a>
+        <a href="privacy.html" class="hover:text-zinc-200">Privacy</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,25 +1,418 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScrolMaker — Automated Video Editor & Publisher</title>
+  <title>ScrolMaker — Local 9:16 Vertical Video Studio for Creators</title>
+  <meta name="description" content="ScrolMaker is a local Windows desktop application for creators to edit 9:16 split-screen vertical videos with AI karaoke subtitles and publish directly to TikTok after review." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #09090b; color: #e4e4e7; max-width: 760px; margin: 48px auto; padding: 0 20px; line-height: 1.6; }
-    h1 { color: #fff; }
-    a { color: #818cf8; }
-    .card { background: #18181b; border: 1px solid #27272a; border-radius: 12px; padding: 24px; margin-top: 24px; }
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --bg: #09090b;
+      --surface: #111113;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: #f4f4f5;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .btn-press {
+      transition: transform 140ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .btn-press:active { transform: scale(0.97); }
+    .feature-card {
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .feature-card:hover {
+        border-color: rgba(255, 255, 255, 0.18);
+        background-color: #141417;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-press:active { transform: none; }
+    }
+    details summary::-webkit-details-marker { display: none; }
   </style>
 </head>
-<body>
-  <h1>ScrolMaker</h1>
-  <p>ScrolMaker is a desktop video editing and publishing tool that formats vertical 9:16 videos, generates subtitles, and lets creators publish their own videos directly to TikTok.</p>
-  <div class="card">
-    <h2>Links</h2>
-    <ul>
-      <li><a href="./terms.html">Terms of Service</a></li>
-      <li><a href="./privacy.html">Privacy Policy</a></li>
-    </ul>
-  </div>
+<body class="antialiased selection:bg-white/20 selection:text-white">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[#09090b]/85 backdrop-blur-md border-b border-white/[0.07]">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-6">
+      <a href="./" class="flex items-center gap-2.5 text-white font-semibold tracking-tight text-[15px]">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span>ScrolMaker</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-zinc-400">
+        <a href="#features" class="hover:text-white transition-colors">Features</a>
+        <a href="#workflow" class="hover:text-white transition-colors">Workflow</a>
+        <a href="#tiktok" class="hover:text-white transition-colors">TikTok Integration</a>
+        <a href="#download" class="hover:text-white transition-colors">Download</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#download" class="btn-press px-3.5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-xs font-semibold">
+          Download for Windows
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden pt-20 pb-20 sm:pt-28 sm:pb-24">
+      <div class="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-72 max-w-3xl rounded-full bg-emerald-500/[0.07] blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="max-w-3xl mx-auto text-center space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span>Desktop Studio for Windows · v1.4</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-[56px] font-semibold tracking-tight text-white leading-[1.08]">
+            Vertical 9:16 video editing, built for creators who publish daily.
+          </h1>
+
+          <p class="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+            ScrolMaker is a local-first Windows desktop studio that turns long-form footage into split-screen 9:16 clips with GPU-accelerated rendering, word-by-word karaoke subtitles, and built-in creator review before uploading to TikTok.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a href="#download" class="btn-press px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-sm font-semibold">
+              Download for Windows (64-bit)
+            </a>
+            <a href="#workflow" class="btn-press px-5 py-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-zinc-200 text-sm font-medium">
+              See how it works
+            </a>
+          </div>
+        </div>
+
+        <!-- Desktop App Showcase Mockup -->
+        <div class="mt-16 rounded-2xl bg-[#111113] border border-white/[0.1] shadow-2xl overflow-hidden">
+          <!-- Window Titlebar -->
+          <div class="h-10 px-4 bg-[#0d0d0f] border-b border-white/[0.07] flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+              <span class="ml-3 text-xs text-zinc-400 font-medium">ScrolMaker Desktop — Studio Workspace</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] text-zinc-500 tabular-nums">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-white/[0.04] text-emerald-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>NVENC GPU Ready
+              </span>
+              <span class="hidden sm:inline px-2 py-0.5 rounded bg-white/[0.04] text-zinc-300">TikTok Connected</span>
+            </div>
+          </div>
+
+          <!-- App Workspace Grid -->
+          <div class="grid lg:grid-cols-12 gap-6 p-6 bg-[#09090b]">
+            <!-- Left: Queue & Multi-Part Folders -->
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex items-center justify-between text-xs text-zinc-400">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-white text-zinc-950 font-semibold">Queue</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-400">Assets</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-400">Layout 9:16</span>
+                  <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-400">Presets</span>
+                </div>
+                <span class="tabular-nums text-zinc-500">Ready: <b class="text-emerald-400">14</b> · Rendering: <b class="text-zinc-200">1</b></span>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-3.5">
+                <!-- Folder Tile 1 -->
+                <div class="rounded-xl bg-[#111113] border border-emerald-500/30 overflow-hidden">
+                  <div class="h-32 bg-gradient-to-br from-zinc-800 via-zinc-900 to-zinc-950 p-2.5 flex flex-col justify-between">
+                    <div class="flex justify-between items-center">
+                      <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-500/20 border border-emerald-400/30 text-emerald-300">Today</span>
+                      <span class="px-1.5 py-0.5 rounded text-[10px] bg-black/60 border border-white/10 text-zinc-200 tabular-nums">8 parts</span>
+                    </div>
+                    <div class="space-y-1.5">
+                      <div class="flex justify-between text-[11px] tabular-nums">
+                        <span class="text-zinc-200 font-medium">8/8 ready</span>
+                        <span class="text-emerald-400">100%</span>
+                      </div>
+                      <div class="h-1 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full w-full bg-white"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-3">
+                    <div class="text-xs font-medium text-white truncate">Episode 42 — Highlights</div>
+                    <div class="text-[11px] text-zinc-500 mt-1">Review &amp; publish →</div>
+                  </div>
+                </div>
+
+                <!-- Folder Tile 2 -->
+                <div class="rounded-xl bg-[#111113] border border-white/[0.08] overflow-hidden">
+                  <div class="h-32 bg-gradient-to-br from-zinc-800/80 via-zinc-900 to-zinc-950 p-2.5 flex flex-col justify-between">
+                    <div class="flex justify-between items-center">
+                      <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-500/20 border border-emerald-400/30 text-emerald-300">Today</span>
+                      <span class="px-1.5 py-0.5 rounded text-[10px] bg-black/60 border border-white/10 text-zinc-200 tabular-nums">4 parts</span>
+                    </div>
+                    <div class="space-y-1.5">
+                      <div class="flex justify-between text-[11px] tabular-nums">
+                        <span class="text-zinc-200 font-medium">3/4 ready</span>
+                        <span class="text-zinc-400">Rendering</span>
+                      </div>
+                      <div class="h-1 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full w-3/4 bg-white"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-3">
+                    <div class="text-xs font-medium text-white truncate">Podcast Clip — Deep Dive</div>
+                    <div class="text-[11px] text-zinc-500 mt-1">Open folder →</div>
+                  </div>
+                </div>
+
+                <!-- Folder Tile 3 -->
+                <div class="rounded-xl bg-[#111113] border border-amber-500/20 overflow-hidden">
+                  <div class="h-32 bg-gradient-to-br from-zinc-900 via-zinc-950 to-black p-2.5 flex flex-col justify-between">
+                    <div class="flex justify-between items-center">
+                      <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-500/20 border border-amber-400/30 text-amber-300">Yesterday</span>
+                      <span class="px-1.5 py-0.5 rounded text-[10px] bg-black/60 border border-white/10 text-zinc-200 tabular-nums">6 parts</span>
+                    </div>
+                    <div class="space-y-1.5">
+                      <div class="flex justify-between text-[11px] tabular-nums">
+                        <span class="text-zinc-300 font-medium">6/6 ready</span>
+                        <span class="text-zinc-500">Approved</span>
+                      </div>
+                      <div class="h-1 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full w-full bg-zinc-400"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-3">
+                    <div class="text-xs font-medium text-zinc-200 truncate">Studio Recap — Part Series</div>
+                    <div class="text-[11px] text-zinc-500 mt-1">Open folder →</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Publish Review Strip -->
+              <div class="rounded-xl bg-[#111113] border border-white/[0.08] p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span class="text-zinc-200 font-medium">Creator Review Active</span>
+                  <span class="text-zinc-500">Preview video, edit caption &amp; privacy before sending to TikTok.</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-white text-zinc-950 font-semibold">Publish to TikTok</span>
+              </div>
+            </div>
+
+            <!-- Right: 9:16 Vertical Preview -->
+            <div class="lg:col-span-4 flex flex-col items-center justify-center rounded-xl bg-[#111113] border border-white/[0.08] p-4">
+              <div class="w-[170px] h-[302px] rounded-xl bg-zinc-950 border border-white/[0.12] overflow-hidden relative flex flex-col">
+                <div class="h-1/2 bg-gradient-to-b from-zinc-800 to-zinc-900 flex items-center justify-center text-[10px] text-zinc-400">
+                  Main 16:9 Clip
+                </div>
+                <div class="h-1/2 bg-gradient-to-b from-zinc-950 to-black border-t border-white/[0.08] flex items-center justify-center text-[10px] text-zinc-500">
+                  Background Gameplay
+                </div>
+                <div class="absolute top-3 inset-x-0 text-center font-bold text-[11px] tracking-wide text-amber-300 drop-shadow">
+                  PART 1
+                </div>
+                <div class="absolute top-1/2 -translate-y-1/2 inset-x-2 text-center font-black text-xs tracking-tight text-white drop-shadow">
+                  DYNAMIC <span class="text-yellow-300">CAPTIONS</span>
+                </div>
+              </div>
+              <span class="text-[11px] text-zinc-500 mt-2.5 tabular-nums">1080 × 1920 · 30 fps · H.264 NVENC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-20 border-t border-white/[0.07]">
+      <div class="max-w-6xl mx-auto px-5 space-y-12">
+        <div class="max-w-xl space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Capabilities</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Everything needed to produce vertical series locally.</h2>
+          <p class="text-sm text-zinc-400">Designed for solo creators and multi-channel editors who want predictable batch rendering without cloud subscription limits.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="feature-card rounded-xl bg-[#111113] border border-white/[0.08] p-5 space-y-2.5">
+            <div class="text-xs font-semibold text-white">GPU-Accelerated 9:16 Split-Screen</div>
+            <p class="text-xs text-zinc-400 leading-relaxed">Hardware-accelerated FFmpeg encoding (NVIDIA NVENC with automatic CPU fallback) composites main footage, background clips, overlays, and audio mixes in seconds.</p>
+          </div>
+
+          <div class="feature-card rounded-xl bg-[#111113] border border-white/[0.08] p-5 space-y-2.5">
+            <div class="text-xs font-semibold text-white">Smart Multi-Part Splitting</div>
+            <p class="text-xs text-zinc-400 leading-relaxed">Long videos are automatically divided into balanced 60–90s episodes with customizable <code class="text-zinc-200">PART N</code> titles and grouped cleanly into folders inside your queue.</p>
+          </div>
+
+          <div class="feature-card rounded-xl bg-[#111113] border border-white/[0.08] p-5 space-y-2.5">
+            <div class="text-xs font-semibold text-white">Word-Level Karaoke Subtitles</div>
+            <p class="text-xs text-zinc-400 leading-relaxed">Generates timed 3-word captions with active-word highlighting, customizable fonts, colors, outlines, and live 9:16 canvas positioning before render.</p>
+          </div>
+
+          <div class="feature-card rounded-xl bg-[#111113] border border-white/[0.08] p-5 space-y-2.5">
+            <div class="text-xs font-semibold text-white">Per-Channel Presets &amp; Asset Pools</div>
+            <p class="text-xs text-zinc-400 leading-relaxed">Maintain separate layouts, background clips, music tracks, sound effects, and duration filters for each channel or topic you manage.</p>
+          </div>
+
+          <div class="feature-card rounded-xl bg-[#111113] border border-white/[0.08] p-5 space-y-2.5">
+            <div class="text-xs font-semibold text-white">Creator-Reviewed TikTok Publishing</div>
+            <p class="text-xs text-zinc-400 leading-relaxed">Connect your TikTok account via official OAuth 2.0 (PKCE), inspect finished renders in the built-in player, edit captions and privacy, and upload to drafts or publish directly.</p>
+          </div>
+
+          <div class="feature-card rounded-xl bg-[#111113] border border-white/[0.08] p-5 space-y-2.5">
+            <div class="text-xs font-semibold text-white">100% Local-First Architecture</div>
+            <p class="text-xs text-zinc-400 leading-relaxed">Built in Rust as a lightweight Windows desktop application. Your raw videos, project presets, and OAuth tokens remain strictly on your own computer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow & TikTok Integration -->
+    <section id="workflow" class="py-20 border-t border-white/[0.07]">
+      <div class="max-w-6xl mx-auto px-5 space-y-12">
+        <div class="max-w-xl space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">How It Works</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">From raw clip to published TikTok in three transparent steps.</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="rounded-xl bg-[#111113] border border-white/[0.08] p-6 space-y-3">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white text-zinc-950 text-xs font-bold tabular-nums">1</span>
+            <h3 class="text-sm font-semibold text-white">Import &amp; Render Locally</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Drop a local video file or add a source clip. ScrolMaker composes the 9:16 split-screen layout, burns in karaoke subtitles, and organizes multi-part series into folders.</p>
+          </div>
+
+          <div class="rounded-xl bg-[#111113] border border-white/[0.08] p-6 space-y-3">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white text-zinc-950 text-xs font-bold tabular-nums">2</span>
+            <h3 class="text-sm font-semibold text-white">Connect TikTok Account</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Authorize your creator account securely via TikTok Login Kit (OAuth 2.0 with PKCE). ScrolMaker displays your connected TikTok profile name and lets you disconnect anytime.</p>
+          </div>
+
+          <div class="rounded-xl bg-[#111113] border border-white/[0.08] p-6 space-y-3">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white text-zinc-950 text-xs font-bold tabular-nums">3</span>
+            <h3 class="text-sm font-semibold text-white">Review &amp; Publish</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Watch the rendered clip in the built-in preview, customize your caption, hashtags, privacy level, and interaction settings, then send it to TikTok drafts or publish directly.</p>
+          </div>
+        </div>
+
+        <!-- Dedicated TikTok API Transparency Block -->
+        <div id="tiktok" class="rounded-2xl bg-[#111113] border border-white/[0.08] p-6 sm:p-8 grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Official TikTok Integration</p>
+            <h3 class="text-xl font-semibold text-white">Built around TikTok Login Kit &amp; Content Posting API</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              ScrolMaker requests only the permissions required for creator publishing: <code class="text-zinc-200">user.info.basic</code> to display your connected TikTok identity, <code class="text-zinc-200">video.upload</code> to send rendered videos to your TikTok inbox drafts, and <code class="text-zinc-200">video.publish</code> to publish reviewed videos with your chosen caption and privacy settings.
+            </p>
+          </div>
+          <div class="md:col-span-5 space-y-2 text-xs">
+            <div class="flex items-center justify-between p-3 rounded-lg bg-[#09090b] border border-white/[0.06]">
+              <span class="text-zinc-300 font-mono">user.info.basic</span>
+              <span class="text-emerald-400">Account display</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-[#09090b] border border-white/[0.06]">
+              <span class="text-zinc-300 font-mono">video.upload</span>
+              <span class="text-emerald-400">Drafts / Inbox</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-[#09090b] border border-white/[0.06]">
+              <span class="text-zinc-300 font-mono">video.publish</span>
+              <span class="text-emerald-400">Direct Post after review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="py-20 border-t border-white/[0.07]">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="rounded-2xl bg-[#111113] border border-white/[0.08] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div class="space-y-3 max-w-xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Desktop Release</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Download ScrolMaker for Windows</h2>
+            <p class="text-sm text-zinc-400">Single portable native executable built with Rust. Requires Windows 10/11 (64-bit) and FFmpeg installed in system PATH. NVIDIA GPU recommended for NVENC acceleration.</p>
+            <div class="flex flex-wrap gap-4 pt-1 text-xs text-zinc-500 tabular-nums">
+              <span>Version 1.4.0</span>
+              <span>·</span>
+              <span>Windows 10 / 11 (x64)</span>
+              <span>·</span>
+              <span>Local JSON Storage</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
+            <a href="https://github.com/nickson4k-svg/scrolmaker" target="_blank" rel="noopener noreferrer" class="btn-press text-center px-5 py-3 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-sm font-semibold">
+              Get Windows Build
+            </a>
+            <a href="terms.html" class="btn-press text-center px-5 py-3 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-zinc-200 text-sm font-medium">
+              Terms &amp; License
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 border-t border-white/[0.07]">
+      <div class="max-w-3xl mx-auto px-5 space-y-8">
+        <div class="space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">FAQ</p>
+          <h2 class="text-2xl font-semibold tracking-tight text-white">Common questions</h2>
+        </div>
+
+        <div class="space-y-3">
+          <details class="group rounded-xl bg-[#111113] border border-white/[0.08] p-4" open>
+            <summary class="flex items-center justify-between cursor-pointer text-sm font-medium text-white">
+              <span>Are my videos or TikTok tokens stored on external servers?</span>
+              <span class="text-zinc-500 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-xs text-zinc-400 leading-relaxed">No. ScrolMaker runs entirely on your local Windows machine. Rendered videos, presets, and TikTok OAuth tokens are stored locally on your disk and are only transmitted directly to TikTok's official API when you choose to upload or publish.</p>
+          </details>
+
+          <details class="group rounded-xl bg-[#111113] border border-white/[0.08] p-4">
+            <summary class="flex items-center justify-between cursor-pointer text-sm font-medium text-white">
+              <span>Can I review every clip before it goes to TikTok?</span>
+              <span class="text-zinc-500 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-xs text-zinc-400 leading-relaxed">Yes. You can watch every rendered 9:16 video directly inside ScrolMaker, edit the title, hashtags, privacy level, and comment/duet/stitch permissions before confirming upload to drafts or direct publish.</p>
+          </details>
+
+          <details class="group rounded-xl bg-[#111113] border border-white/[0.08] p-4">
+            <summary class="flex items-center justify-between cursor-pointer text-sm font-medium text-white">
+              <span>How do I disconnect my TikTok account?</span>
+              <span class="text-zinc-500 group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-xs text-zinc-400 leading-relaxed">Click the disconnect button next to your TikTok account name inside ScrolMaker at any time to immediately delete local tokens. You can also revoke access from your TikTok app privacy settings.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.07] py-10">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="flex items-center gap-2 text-zinc-300 font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>ScrolMaker</span>
+        <span class="text-zinc-600 font-normal">· © 2026</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="terms.html" class="hover:text-zinc-200 transition-colors">Terms of Service</a>
+        <a href="privacy.html" class="hover:text-zinc-200 transition-colors">Privacy Policy</a>
+        <a href="https://github.com/nickson4k-svg/scrolmaker" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition-colors">GitHub</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

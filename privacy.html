@@ -1,24 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — ScrolMaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #09090b; color: #e4e4e7; max-width: 760px; margin: 48px auto; padding: 0 20px; line-height: 1.6; }
-    h1, h2 { color: #fff; }
-    a { color: #818cf8; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #09090b; color: #f4f4f5; }
   </style>
 </head>
-<body>
-  <h1>Privacy Policy — ScrolMaker</h1>
-  <p>Last updated: December 2026</p>
-  <h2>1. Data We Access</h2>
-  <p>When you connect your TikTok account to ScrolMaker via TikTok Login Kit, we only request the permissions you approve (<code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code>) to display your account name and upload videos you choose to publish.</p>
-  <h2>2. Local Storage</h2>
-  <p>All OAuth tokens, video files, and settings are stored locally on your own computer. ScrolMaker does not sell, rent, or share your data with any third parties.</p>
-  <h2>3. Data Deletion</h2>
-  <p>You can revoke access at any time from your TikTok account settings or by clicking "Disconnect" inside ScrolMaker, which immediately deletes the stored local tokens.</p>
-  <p><a href="./index.html">Back to Home</a></p>
+<body class="antialiased min-h-screen flex flex-col">
+  <header class="border-b border-white/[0.07] bg-[#09090b]/85 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="./" class="flex items-center gap-2.5 text-white font-semibold text-[15px]">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span>ScrolMaker</span>
+      </a>
+      <a href="./" class="text-xs text-zinc-400 hover:text-white transition-colors">← Back to Home</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-5 py-16 flex-1 space-y-8">
+    <div class="space-y-2 border-b border-white/[0.07] pb-6">
+      <h1 class="text-3xl font-semibold tracking-tight text-white">Privacy Policy</h1>
+      <p class="text-xs text-zinc-500">Last updated: December 27, 2026</p>
+    </div>
+
+    <div class="space-y-6 text-sm text-zinc-300 leading-relaxed">
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold text-white">1. Local-First Data Handling</h2>
+        <p>ScrolMaker operates locally on your Windows device. We do not operate cloud servers that collect, track, sell, or store your personal information, video files, or editing history.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold text-white">2. TikTok Account Data</h2>
+        <p>When you connect your TikTok account via TikTok OAuth 2.0 (PKCE), ScrolMaker receives your basic profile identifier (<code class="text-zinc-200">open_id</code> and display name via <code class="text-zinc-200">user.info.basic</code>) and OAuth access/refresh tokens solely to upload or publish videos that you explicitly approve (<code class="text-zinc-200">video.upload</code> and <code class="text-zinc-200">video.publish</code>).</p>
+        <p>These tokens are stored exclusively on your local machine in your application data directory and are never shared with third parties.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold text-white">3. Revoking Access &amp; Data Deletion</h2>
+        <p>You can disconnect your TikTok account at any time inside ScrolMaker, which immediately removes all locally stored tokens. You may also revoke ScrolMaker's permissions directly within your TikTok account settings.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold text-white">4. Third-Party Services</h2>
+        <p>Optional AI subtitle generation sends audio snippets directly from your machine to the Google Gemini API using your own API key. Video uploads are transmitted directly from your machine to TikTok's official Content Posting API.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold text-white">5. Contact</h2>
+        <p>For privacy inquiries, please contact us via <a href="https://github.com/nickson4k-svg/scrolmaker" class="text-emerald-400 hover:underline">github.com/nickson4k-svg/scrolmaker</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-white/[0.07] py-8">
+    <div class="max-w-4xl mx-auto px-5 flex justify-between text-xs text-zinc-500">
+      <span>© 2026 ScrolMaker</span>
+      <div class="flex gap-5">
+        <a href="terms.html" class="hover:text-zinc-200">Terms</a>
+        <a href="privacy.html" class="text-zinc-300">Privacy</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
