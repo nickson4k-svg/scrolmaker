@@ -489,8 +489,9 @@
   </footer>
   <script>
     (function () {
-      const PANTRY_URL = 'https://getpantry.cloud/apiv1/pantry/f13c0aa9-fa9c-4e76-a5c0-5feee9e5e79a/basket/reviews';
-      const MY_IDS_KEY = 'scrolmaker_my_review_ids_v1';
+      const DB_BASE = 'https://scrol-e797c-default-rtdb.europe-west1.firebasedatabase.app';
+      const REVIEWS_URL = DB_BASE + '/reviews.json';
+      const MY_IDS_KEY = 'scrolmaker_my_review_ids_v2';
       let selectedRating = 0;
       let reviewsCache = [];
 
@@ -534,22 +535,13 @@
         }
       }
 
-      async function fetchWithRetry(url, options) {
-        let res = await fetch(url, options);
-        if (res.status === 429) {
-          await new Promise((r) => setTimeout(r, 1500));
-          res = await fetch(url, options);
-        }
-        return res;
-      }
-
       function extractReviews(data) {
         if (!data || typeof data !== 'object') return [];
         const items = [];
-        for (const [key, val] of Object.entries(data)) {
-          if (key.startsWith('r_') && val && typeof val === 'object' && val.message) {
+        for (const [id, val] of Object.entries(data)) {
+          if (val && typeof val === 'object' && val.message) {
             items.push({
-              id: val.id || key,
+              id: id,
               rating: Number(val.rating) || 5,
               name: val.name || 'Anonymous Creator',
               message: String(val.message),
@@ -644,12 +636,12 @@
         listEl.innerHTML =
           '<div class="rounded-2xl bg-[#111113] border border-white/[0.08] p-8 text-center text-xs text-zinc-500">Loading reviews...</div>';
         try {
-          const res = await fetchWithRetry(PANTRY_URL, { method: 'GET' });
+          const res = await fetch(REVIEWS_URL, { method: 'GET' });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           reviewsCache = extractReviews(data);
           renderReviews(reviewsCache);
-        } catch (err) {
+        } catch {
           reviewsCache = [];
           listEl.innerHTML =
             '<div class="rounded-2xl bg-[#111113] border border-white/[0.08] p-8 text-center text-xs text-zinc-500">Could not load reviews right now. Try refreshing in a moment.</div>';
@@ -663,18 +655,11 @@
         delBtn.disabled = true;
         delBtn.textContent = '...';
         try {
-          const remaining = reviewsCache.filter((r) => r.id !== id);
-          const payload = {};
-          remaining.forEach((r) => {
-            payload[r.id] = r;
-          });
-          const res = await fetchWithRetry(PANTRY_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
+          const res = await fetch(DB_BASE + '/reviews/' + encodeURIComponent(id) + '.json', {
+            method: 'DELETE',
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          reviewsCache = remaining;
+          reviewsCache = reviewsCache.filter((r) => r.id !== id);
           renderReviews(reviewsCache);
         } catch {
           delBtn.disabled = false;
@@ -695,9 +680,7 @@
         submitBtn.textContent = 'Posting...';
 
         const now = new Date();
-        const id = 'r_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-        const review = {
-          id: id,
+        const reviewPayload = {
           rating: selectedRating,
           name: nameInput.value.trim() || 'Anonymous Creator',
           message: message,
@@ -706,18 +689,16 @@
         };
 
         try {
-          const res = await fetchWithRetry(PANTRY_URL, {
-            method: 'PUT',
+          const res = await fetch(REVIEWS_URL, {
+            method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ [id]: review }),
+            body: JSON.stringify(reviewPayload),
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          const updatedData = await res.json();
+          const created = await res.json();
+          const id = created && created.name ? created.name : 'r_' + Date.now();
           addMyId(id);
-          reviewsCache = extractReviews(updatedData);
-          if (!reviewsCache.some((r) => r.id === id)) {
-            reviewsCache.unshift(review);
-          }
+          reviewsCache.unshift(Object.assign({ id: id }, reviewPayload));
 
           form.reset();
           selectedRating = 0;
@@ -726,7 +707,7 @@
           renderReviews(reviewsCache);
           showStatus('Review posted!', false);
         } catch {
-          showStatus('Failed to save review. Please try again in a second.', true);
+          showStatus('Failed to save review. Please try again.', true);
         } finally {
           submitBtn.disabled = false;
           submitBtn.textContent = 'Post Review';
