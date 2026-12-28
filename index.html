@@ -58,6 +58,7 @@
         <a href="#workflow" class="hover:text-white transition-colors">Workflow</a>
         <a href="#tiktok" class="hover:text-white transition-colors">TikTok Integration</a>
         <a href="#beta" class="hover:text-white transition-colors">Early Access</a>
+        <a href="#reviews" class="hover:text-white transition-colors">Reviews</a>
         <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
       </nav>
 
@@ -374,6 +375,66 @@
       </div>
     </section>
 
+    <!-- Reviews -->
+    <section id="reviews" class="py-20 border-t border-white/[0.07]">
+      <div class="max-w-6xl mx-auto px-5 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Reviews</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Creator feedback</h2>
+            <p class="text-sm text-zinc-400">Leave a star rating and a quick note about ScrolMaker.</p>
+          </div>
+
+          <div class="inline-flex items-center gap-3 rounded-xl bg-[#111113] border border-white/[0.08] px-4 py-2.5 self-start sm:self-auto">
+            <div class="flex items-center gap-0.5 text-amber-400 text-sm" id="avg-stars" aria-label="Average rating">★★★★★</div>
+            <div class="text-xs text-zinc-400 tabular-nums">
+              <span id="avg-rating" class="text-white font-semibold">0.0</span>
+              <span> · </span>
+              <span id="review-count">0 reviews</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Review Form -->
+          <div class="lg:col-span-5 rounded-2xl bg-[#111113] border border-white/[0.08] p-6 space-y-4">
+            <h3 class="text-sm font-semibold text-white">Write a review</h3>
+            <form id="review-form" class="space-y-4">
+              <div class="space-y-1.5">
+                <label class="block text-xs text-zinc-400">Your rating</label>
+                <div id="star-picker" class="flex items-center gap-1" role="radiogroup" aria-label="Star rating">
+                  <button type="button" data-star="1" aria-label="1 star" class="star-btn text-2xl leading-none text-zinc-600 hover:text-amber-400 transition-colors cursor-pointer">★</button>
+                  <button type="button" data-star="2" aria-label="2 stars" class="star-btn text-2xl leading-none text-zinc-600 hover:text-amber-400 transition-colors cursor-pointer">★</button>
+                  <button type="button" data-star="3" aria-label="3 stars" class="star-btn text-2xl leading-none text-zinc-600 hover:text-amber-400 transition-colors cursor-pointer">★</button>
+                  <button type="button" data-star="4" aria-label="4 stars" class="star-btn text-2xl leading-none text-zinc-600 hover:text-amber-400 transition-colors cursor-pointer">★</button>
+                  <button type="button" data-star="5" aria-label="5 stars" class="star-btn text-2xl leading-none text-zinc-600 hover:text-amber-400 transition-colors cursor-pointer">★</button>
+                </div>
+                <p id="rating-error" class="hidden text-[11px] text-rose-400">Please select a star rating.</p>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="review-name" class="block text-xs text-zinc-400">Name (optional)</label>
+                <input id="review-name" type="text" maxlength="40" placeholder="Creator name" class="w-full px-3.5 py-2.5 rounded-lg bg-[#09090b] border border-white/[0.1] text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/30" />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="review-message" class="block text-xs text-zinc-400">Message</label>
+                <textarea id="review-message" rows="3" required maxlength="500" placeholder="Share your experience with ScrolMaker..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#09090b] border border-white/[0.1] text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/30 resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="btn-press w-full px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-sm font-semibold">
+                Post Review
+              </button>
+              <p id="review-status" class="hidden text-[11px] text-emerald-400 text-center">Review saved!</p>
+            </form>
+          </div>
+
+          <!-- Reviews List -->
+          <div id="reviews-list" class="lg:col-span-7 space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section id="faq" class="py-20 border-t border-white/[0.07]">
       <div class="max-w-3xl mx-auto px-5 space-y-8">
@@ -426,5 +487,154 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'scrolmaker_reviews_v1';
+      let selectedRating = 0;
+
+      const form = document.getElementById('review-form');
+      const starBtns = Array.from(document.querySelectorAll('#star-picker .star-btn'));
+      const ratingError = document.getElementById('rating-error');
+      const nameInput = document.getElementById('review-name');
+      const messageInput = document.getElementById('review-message');
+      const statusEl = document.getElementById('review-status');
+      const listEl = document.getElementById('reviews-list');
+      const avgRatingEl = document.getElementById('avg-rating');
+      const avgStarsEl = document.getElementById('avg-stars');
+      const reviewCountEl = document.getElementById('review-count');
+
+      function loadReviews() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveReviews(reviews) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
+        } catch {
+          // ignore storage quota errors
+        }
+      }
+
+      function paintStars(rating) {
+        starBtns.forEach((btn) => {
+          const val = Number(btn.dataset.star);
+          btn.classList.toggle('text-amber-400', val <= rating);
+          btn.classList.toggle('text-zinc-600', val > rating);
+        });
+      }
+
+      starBtns.forEach((btn) => {
+        const val = Number(btn.dataset.star);
+        btn.addEventListener('mouseenter', () => paintStars(val));
+        btn.addEventListener('mouseleave', () => paintStars(selectedRating));
+        btn.addEventListener('click', () => {
+          selectedRating = val;
+          ratingError.classList.add('hidden');
+          paintStars(selectedRating);
+        });
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderReviews() {
+        const reviews = loadReviews();
+        const count = reviews.length;
+
+        if (count === 0) {
+          avgRatingEl.textContent = '0.0';
+          avgStarsEl.textContent = '☆☆☆☆☆';
+          reviewCountEl.textContent = '0 reviews';
+          listEl.innerHTML =
+            '<div class="rounded-2xl bg-[#111113] border border-dashed border-white/[0.1] p-8 text-center text-xs text-zinc-500">' +
+            'No reviews yet. Be the first to rate ScrolMaker!' +
+            '</div>';
+          return;
+        }
+
+        const avg = reviews.reduce((sum, r) => sum + r.rating, 0) / count;
+        const rounded = Math.round(avg);
+        avgRatingEl.textContent = avg.toFixed(1);
+        avgStarsEl.textContent = '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
+        reviewCountEl.textContent = count === 1 ? '1 review' : count + ' reviews';
+
+        listEl.innerHTML = reviews
+          .map((r) => {
+            const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+            const author = escapeHtml(r.name || 'Anonymous Creator');
+            const message = escapeHtml(r.message);
+            const date = escapeHtml(r.date || '');
+            return (
+              '<article class="rounded-xl bg-[#111113] border border-white/[0.08] p-5 space-y-2.5">' +
+              '<div class="flex items-center justify-between gap-3">' +
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+              '<span class="text-sm font-medium text-white truncate">' + author + '</span>' +
+              '<span class="text-xs text-zinc-500 tabular-nums shrink-0">' + date + '</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-3 shrink-0">' +
+              '<span class="text-amber-400 text-xs tracking-wide" aria-label="' + r.rating + ' out of 5 stars">' + stars + '</span>' +
+              '<button type="button" data-delete-id="' + escapeHtml(r.id) + '" class="text-[11px] text-zinc-500 hover:text-rose-400 transition-colors cursor-pointer" title="Delete review">Delete</button>' +
+              '</div>' +
+              '</div>' +
+              '<p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-wrap">' + message + '</p>' +
+              '</article>'
+            );
+          })
+          .join('');
+      }
+
+      listEl.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-delete-id]');
+        if (!delBtn) return;
+        const id = delBtn.getAttribute('data-delete-id');
+        const next = loadReviews().filter((r) => String(r.id) !== String(id));
+        saveReviews(next);
+        renderReviews();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (selectedRating < 1 || selectedRating > 5) {
+          ratingError.classList.remove('hidden');
+          return;
+        }
+        const message = messageInput.value.trim();
+        if (!message) return;
+
+        const reviews = loadReviews();
+        const now = new Date();
+        reviews.unshift({
+          id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          rating: selectedRating,
+          name: nameInput.value.trim() || 'Anonymous Creator',
+          message: message,
+          date: now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        });
+        saveReviews(reviews);
+
+        form.reset();
+        selectedRating = 0;
+        paintStars(0);
+        ratingError.classList.add('hidden');
+        statusEl.classList.remove('hidden');
+        setTimeout(() => statusEl.classList.add('hidden'), 2500);
+        renderReviews();
+      });
+
+      renderReviews();
+    })();
+  </script>
 </body>
 </html>
