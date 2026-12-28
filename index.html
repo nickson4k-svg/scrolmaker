@@ -422,7 +422,7 @@
                 <textarea id="review-message" rows="3" required maxlength="500" placeholder="Share your experience with ScrolMaker..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#09090b] border border-white/[0.1] text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/30 resize-none"></textarea>
               </div>
 
-              <button type="submit" class="btn-press w-full px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-sm font-semibold">
+              <button id="review-submit" type="submit" class="btn-press w-full px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 text-sm font-semibold">
                 Post Review
               </button>
               <p id="review-status" class="hidden text-[11px] text-emerald-400 text-center">Review saved!</p>
@@ -489,36 +489,77 @@
   </footer>
   <script>
     (function () {
-      const STORAGE_KEY = 'scrolmaker_reviews_v1';
+      const PANTRY_URL = 'https://getpantry.cloud/apiv1/pantry/f13c0aa9-fa9c-4e76-a5c0-5feee9e5e79a/basket/reviews';
+      const MY_IDS_KEY = 'scrolmaker_my_review_ids_v1';
       let selectedRating = 0;
+      let reviewsCache = [];
 
       const form = document.getElementById('review-form');
       const starBtns = Array.from(document.querySelectorAll('#star-picker .star-btn'));
       const ratingError = document.getElementById('rating-error');
       const nameInput = document.getElementById('review-name');
       const messageInput = document.getElementById('review-message');
+      const submitBtn = document.getElementById('review-submit');
       const statusEl = document.getElementById('review-status');
       const listEl = document.getElementById('reviews-list');
       const avgRatingEl = document.getElementById('avg-rating');
       const avgStarsEl = document.getElementById('avg-stars');
       const reviewCountEl = document.getElementById('review-count');
 
-      function loadReviews() {
+      function getMyIds() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          const parsed = raw ? JSON.parse(raw) : [];
+          const parsed = JSON.parse(localStorage.getItem(MY_IDS_KEY) || '[]');
           return Array.isArray(parsed) ? parsed : [];
         } catch {
           return [];
         }
       }
 
-      function saveReviews(reviews) {
+      function addMyId(id) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
-        } catch {
-          // ignore storage quota errors
+          const ids = getMyIds();
+          if (!ids.includes(id)) {
+            ids.push(id);
+            localStorage.setItem(MY_IDS_KEY, JSON.stringify(ids));
+          }
+        } catch {}
+      }
+
+      function showStatus(text, isError) {
+        statusEl.textContent = text;
+        statusEl.classList.remove('hidden', 'text-emerald-400', 'text-rose-400');
+        statusEl.classList.add(isError ? 'text-rose-400' : 'text-emerald-400');
+        if (!isError) {
+          setTimeout(() => statusEl.classList.add('hidden'), 3000);
         }
+      }
+
+      async function fetchWithRetry(url, options) {
+        let res = await fetch(url, options);
+        if (res.status === 429) {
+          await new Promise((r) => setTimeout(r, 1500));
+          res = await fetch(url, options);
+        }
+        return res;
+      }
+
+      function extractReviews(data) {
+        if (!data || typeof data !== 'object') return [];
+        const items = [];
+        for (const [key, val] of Object.entries(data)) {
+          if (key.startsWith('r_') && val && typeof val === 'object' && val.message) {
+            items.push({
+              id: val.id || key,
+              rating: Number(val.rating) || 5,
+              name: val.name || 'Anonymous Creator',
+              message: String(val.message),
+              date: val.date || '',
+              createdAt: Number(val.createdAt) || 0,
+            });
+          }
+        }
+        items.sort((a, b) => b.createdAt - a.createdAt);
+        return items;
       }
 
       function paintStars(rating) {
@@ -549,9 +590,9 @@
           .replace(/'/g, '&#39;');
       }
 
-      function renderReviews() {
-        const reviews = loadReviews();
+      function renderReviews(reviews) {
         const count = reviews.length;
+        const myIds = getMyIds();
 
         if (count === 0) {
           avgRatingEl.textContent = '0.0';
@@ -576,6 +617,10 @@
             const author = escapeHtml(r.name || 'Anonymous Creator');
             const message = escapeHtml(r.message);
             const date = escapeHtml(r.date || '');
+            const canDelete = myIds.includes(r.id);
+            const delHtml = canDelete
+              ? '<button type="button" data-delete-id="' + escapeHtml(r.id) + '" class="text-[11px] text-zinc-500 hover:text-rose-400 transition-colors cursor-pointer" title="Delete your review">Delete</button>'
+              : '';
             return (
               '<article class="rounded-xl bg-[#111113] border border-white/[0.08] p-5 space-y-2.5">' +
               '<div class="flex items-center justify-between gap-3">' +
@@ -585,7 +630,7 @@
               '</div>' +
               '<div class="flex items-center gap-3 shrink-0">' +
               '<span class="text-amber-400 text-xs tracking-wide" aria-label="' + r.rating + ' out of 5 stars">' + stars + '</span>' +
-              '<button type="button" data-delete-id="' + escapeHtml(r.id) + '" class="text-[11px] text-zinc-500 hover:text-rose-400 transition-colors cursor-pointer" title="Delete review">Delete</button>' +
+              delHtml +
               '</div>' +
               '</div>' +
               '<p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-wrap">' + message + '</p>' +
@@ -595,16 +640,49 @@
           .join('');
       }
 
-      listEl.addEventListener('click', (e) => {
+      async function loadReviews() {
+        listEl.innerHTML =
+          '<div class="rounded-2xl bg-[#111113] border border-white/[0.08] p-8 text-center text-xs text-zinc-500">Loading reviews...</div>';
+        try {
+          const res = await fetchWithRetry(PANTRY_URL, { method: 'GET' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          reviewsCache = extractReviews(data);
+          renderReviews(reviewsCache);
+        } catch (err) {
+          reviewsCache = [];
+          listEl.innerHTML =
+            '<div class="rounded-2xl bg-[#111113] border border-white/[0.08] p-8 text-center text-xs text-zinc-500">Could not load reviews right now. Try refreshing in a moment.</div>';
+        }
+      }
+
+      listEl.addEventListener('click', async (e) => {
         const delBtn = e.target.closest('[data-delete-id]');
         if (!delBtn) return;
         const id = delBtn.getAttribute('data-delete-id');
-        const next = loadReviews().filter((r) => String(r.id) !== String(id));
-        saveReviews(next);
-        renderReviews();
+        delBtn.disabled = true;
+        delBtn.textContent = '...';
+        try {
+          const remaining = reviewsCache.filter((r) => r.id !== id);
+          const payload = {};
+          remaining.forEach((r) => {
+            payload[r.id] = r;
+          });
+          const res = await fetchWithRetry(PANTRY_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          reviewsCache = remaining;
+          renderReviews(reviewsCache);
+        } catch {
+          delBtn.disabled = false;
+          delBtn.textContent = 'Delete';
+        }
       });
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (selectedRating < 1 || selectedRating > 5) {
           ratingError.classList.remove('hidden');
@@ -613,27 +691,49 @@
         const message = messageInput.value.trim();
         if (!message) return;
 
-        const reviews = loadReviews();
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Posting...';
+
         const now = new Date();
-        reviews.unshift({
-          id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+        const id = 'r_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        const review = {
+          id: id,
           rating: selectedRating,
           name: nameInput.value.trim() || 'Anonymous Creator',
           message: message,
           date: now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-        });
-        saveReviews(reviews);
+          createdAt: Date.now(),
+        };
 
-        form.reset();
-        selectedRating = 0;
-        paintStars(0);
-        ratingError.classList.add('hidden');
-        statusEl.classList.remove('hidden');
-        setTimeout(() => statusEl.classList.add('hidden'), 2500);
-        renderReviews();
+        try {
+          const res = await fetchWithRetry(PANTRY_URL, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ [id]: review }),
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const updatedData = await res.json();
+          addMyId(id);
+          reviewsCache = extractReviews(updatedData);
+          if (!reviewsCache.some((r) => r.id === id)) {
+            reviewsCache.unshift(review);
+          }
+
+          form.reset();
+          selectedRating = 0;
+          paintStars(0);
+          ratingError.classList.add('hidden');
+          renderReviews(reviewsCache);
+          showStatus('Review posted!', false);
+        } catch {
+          showStatus('Failed to save review. Please try again in a second.', true);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Post Review';
+        }
       });
 
-      renderReviews();
+      loadReviews();
     })();
   </script>
 </body>
